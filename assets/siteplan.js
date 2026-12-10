@@ -385,7 +385,7 @@ export function analyze(text) {
     for (const v of list) if (!f.rows.includes(v)) f.rows.push(v);
     for (const [k, v] of Object.entries(data)) {
       if (Array.isArray(v)) f.data[k] = [...new Set([...(f.data[k] || []), ...v])];
-      else if (typeof v === "number") f.data[k] = f.data[k] === undefined ? v : Math.max(v, f.data[k]);
+      else if (typeof v === "number" && f.data[k] === undefined) f.data[k] = v;
       else if (f.data[k] === undefined) f.data[k] = v;
     }
     const rank = { high: 3, med: 2, low: 1 };

@@ -46,7 +46,7 @@ def open_page(browser, url: str, wait_ready: bool = True, ctx_args: dict | None 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("url", nargs="?", default="https://changgi.github.io/postline/")
+    ap.add_argument("url", nargs="?", default="https://changgi.github.io/siteplan/")
     ap.add_argument("--shots", default="snapshots")
     args = ap.parse_args()
     url = args.url.rstrip("/") + "/"
@@ -67,16 +67,16 @@ def main() -> int:
         page.on("pageerror", lambda e: errors.append(str(e)))
         resp = page.request.get(url)
         check("응답 200", resp is not None and resp.status == 200, str(resp.status if resp else "none"))
-        check("표본 81.3 · B", page.inner_text("#score") == "81.3" and page.inner_text("#grade") == "B", page.inner_text("#score"))
-        check("지적 16건", page.locator("#findings li").count() == 16, str(page.locator("#findings li").count()))
+        check("표본 81.1 · B", page.inner_text("#score") == "81.1" and page.inner_text("#grade") == "B", page.inner_text("#score"))
+        check("지적 18건", page.locator("#findings li").count() == 18, str(page.locator("#findings li").count()))
         check("여덟 신호", page.locator("#axis-bars .axis").count() == 8)
-        check("단계 판 14행", page.locator("#stage-grid .qrow").count() == 14)
-        check("요금표 14행", page.locator("#due-table tbody tr").count() == 14)
+        check("단계 판 12행", page.locator("#stage-grid .qrow").count() == 12)
+        check("면적표 12행", page.locator("#due-table tbody tr").count() == 12)
         check("보고서 5문장", page.locator("#report-body li").count() == 5)
         page.screenshot(path=str(shots / "live-1920-ko.png"), full_page=True)
         page.click("#sample-clean")
         page.wait_for_function("document.querySelector('#score').textContent.trim() === '100.0'", timeout=20000)
-        check("증빙 갖춘 표본 100.0", page.inner_text("#score") == "100.0", page.inner_text("#score"))
+        check("상한 안 표본 100.0", page.inner_text("#score") == "100.0", page.inner_text("#score"))
         page.goto(url, wait_until="load")
         page.wait_for_function("document.querySelector('#score').textContent.trim() !== '—'", timeout=30000)
 
@@ -88,8 +88,8 @@ def main() -> int:
         body = en.inner_text("body")
         ratio = len(HANGUL.findall(body)) / max(1, len(re.findall(r"[A-Za-z\uac00-\ud7af]", body)))
         check("영문판 한글 0.001 미만", ratio < 0.001, f"{ratio:.4f}")
-        check("영문 표본 81.3", en.inner_text("#score") == "81.3", en.inner_text("#score"))
-        check("영문 제목", "the proof it arrived" in en.title(), en.title())
+        check("영문 표본 81.1", en.inner_text("#score") == "81.1", en.inner_text("#score"))
+        check("영문 제목", "how much a lot will carry" in en.title(), en.title())
         en.screenshot(path=str(shots / "live-1920-en.png"), full_page=True)
 
         en_ctx.close()
