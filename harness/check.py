@@ -144,7 +144,7 @@ const got = {
 };
 const want = {
   badScore: 81.1, badGrade: 'B', badFindings: 18, high: 11, med: 4, low: 3,
-  rows: 12, overRows: 4, totalSite: 10800, totalBuilding: 4940, headroom: 7325, avgRow: 93.9,
+  rows: 12, overRows: 3, totalSite: 10800, totalBuilding: 4940, headroom: 7325, avgRow: 93.9,
   band: 'blocked',
   cleanScore: 100, cleanFindings: 0, enScore: 81.1, enFindings: 18, enCleanScore: 100, enCleanFindings: 0,
 };

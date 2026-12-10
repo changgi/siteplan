@@ -142,7 +142,7 @@ describe("표본 판정", () => {
     expect(bad.stats.medCount).toBe(4);
     expect(bad.stats.lowCount).toBe(3);
     expect(bad.stats.rows).toBe(12);
-    expect(bad.stats.overRows).toBe(4);
+    expect(bad.stats.overRows).toBe(3);
   });
 
   it("상한 안의 표본을 100.0 A+로 판정한다", () => {

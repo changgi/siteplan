@@ -114,7 +114,7 @@ def main() -> int:
         check("필지 12", page.inner_text("#k-rows") == "12", page.inner_text("#k-rows"))
         check("대지면적 10,800㎡", page.inner_text("#k-site") == "10,800㎡", page.inner_text("#k-site"))
         check("건축면적 4,940㎡", page.inner_text("#k-building") == "4,940㎡", page.inner_text("#k-building"))
-        check("상한 초과 4", page.inner_text("#k-over") == "4", page.inner_text("#k-over"))
+        check("상한 초과 3", page.inner_text("#k-over") == "3", page.inner_text("#k-over"))
         check("게이트 닫힘", "상한을 넘었거나" in page.inner_text("#gate"), page.inner_text("#gate"))
         check("보고서 5문장", page.locator("#report-body li").count() == 5, str(page.locator("#report-body li").count()))
         check("할 일 카드 3장", page.locator("#fix-cards .fixcard").count() == 3, str(page.locator("#fix-cards .fixcard").count()))

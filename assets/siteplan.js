@@ -547,6 +547,7 @@ export function analyze(text) {
       reliefRate: c.reliefRate,
       score: Math.max(0, round1(100 - lost)),
       flags: rowFlags,
+      overLimit: c.coverOver || c.farOver,
       cells: {
         no: r.noRaw,
         address: r.addressRaw,
@@ -574,7 +575,7 @@ export function analyze(text) {
   const totalGross = rowScore.reduce((s, x) => s + Math.max(0, x.netGross || 0), 0);
   const covers = rowScore.map((x) => x.coverPct).filter((v) => v !== null && Number.isFinite(v));
   const fars = rowScore.map((x) => x.farPct).filter((v) => v !== null && Number.isFinite(v));
-  const overRows = rowScore.filter((x) => x.flags.cover || x.flags.floor).length;
+  const overRows = rowScore.filter((x) => x.overLimit).length;
   const zones = [...new Set(rowScore.map((x) => x.zone).filter(Boolean))];
   const worst = rowScore.slice().sort((x, y) => x.score - y.score)[0] || null;
   const headroom = rowScore.reduce((s, x) => s + Math.max(0, (x.maxGross || 0) - (x.netGross || 0)), 0);
